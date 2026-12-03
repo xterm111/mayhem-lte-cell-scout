@@ -24,7 +24,7 @@ firmware image still matches the official one.
 ## Install
 
 Copy the contents of `cellscout/dist/` to an SD card that holds the v2.4.0 SD
-content. Open **Receive > LTE Cell Scout**.
+content. Open **Receive > LTE Scout**.
 
 ## Use
 
