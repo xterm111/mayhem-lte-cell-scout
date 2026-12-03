@@ -420,6 +420,10 @@ set(EXTCPPSRC
 	external/wspr_rx/main.cpp
 	external/wspr_rx/ui_wspr_rx.cpp
 
+	#ltecellscout
+	external/ltecellscout/main.cpp
+	external/ltecellscout/ui_ltecellscout.cpp
+
 	#spectrum analyzer
 	external/spec_an/main.cpp
 	external/spec_an/ui_spec_an.cpp
@@ -552,6 +556,7 @@ set(EXTAPPLIST
 	aprs_tx
 	ft8_rx
 	wspr_rx
+	ltecellscout
 	spec_an
 	sdusb
   	rds_rx

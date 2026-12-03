@@ -896,6 +896,20 @@ target_compile_definitions(baseband_wspr_rx.elf PRIVATE WSPR_RX_EARLY_REPORTS)
 # allocations. FEC runs on its own stack. Only WSPR uses this process stack size.
 target_link_options(baseband_wspr_rx.elf PRIVATE "LINKER:--defsym,__process_stack_size__=0x400")
 
+### LTE Cell Scout
+
+set(MODE_CPPSRC
+	proc_ltecellscout.cpp
+	ltecellscout_dsp.cpp
+)
+set(MODE_FLAGS "-Os")  # the image and the app share m4_code
+DeclareTargets(PLCS ltecellscout)
+set(MODE_FLAGS "-O3")
+
+# The capture buffer and the DSP workspace take most of the RAM. All processing
+# runs on its own thread, so main() needs little stack.
+target_link_options(baseband_ltecellscout.elf PRIVATE "LINKER:--defsym,__process_stack_size__=0x400")
+
 ### Horus RX
 
 set(MODE_CPPSRC
